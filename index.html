@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Coffee Geek</title>
+    <style>
+        /* --- Coffee Geek White Glass & Gold Theme --- */
+        :root {
+            --text-main: #0f172a;       
+            --text-sub: #64748b;        
+            
+            --accent-green: #059669;    
+            --accent-gold: #d97706;     
+            --accent-gold-light: #fef3c7;
+            
+            --glass-bg: rgba(255, 255, 255, 0.7); 
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), inset 0 0 20px rgba(255,255,255,0.5);
+            --radius: 26px;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            padding-bottom: 120px;
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.5;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- Ambient Background --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at top right, #fff, #f1f5f9);
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.6;
+            animation: float 25s infinite alternate ease-in-out;
+        }
+        .shape-1 {
+            width: 400px; height: 400px;
+            background: rgba(16, 185, 129, 0.12);
+            top: -100px; left: -80px;
+        }
+        .shape-2 {
+            width: 350px; height: 350px;
+            background: rgba(251, 191, 36, 0.15);
+            bottom: 5%; right: -60px;
+            animation-delay: -5s;
+        }
+        
+        .ribbon {
+            position: absolute;
+            height: 120px; width: 500px;
+            background: linear-gradient(90deg, rgba(5, 150, 105, 0.06), rgba(217, 119, 6, 0.06));
+            transform: rotate(-35deg);
+            filter: blur(50px);
+            border-radius: 100px;
+            animation: wave 20s infinite alternate ease-in-out;
+        }
+        .ribbon-1 { top: 20%; right: -100px; }
+        .ribbon-2 { bottom: 15%; left: -50px; background: linear-gradient(90deg, rgba(217, 119, 6, 0.05), rgba(5, 150, 105, 0.08)); transform: rotate(20deg); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.05); }
+        }
+        @keyframes wave {
+            0% { transform: rotate(-35deg) translateY(0); }
+            100% { transform: rotate(-30deg) translateY(20px); }
+        }
+
+        /* Typography */
+        h1 { 
+            margin: 0; 
+            font-size: 32px; 
+            font-weight: 800; 
+            letter-spacing: -0.03em; 
+            color: var(--text-main); 
+            background: linear-gradient(135deg, var(--accent-green) 0%, #0f172a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 { 
+            font-size: 12px; 
+            color: var(--text-sub); 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            font-weight: 700; 
+            margin: 36px 0 16px 8px; 
+            opacity: 0.9;
+        }
+
+        /* Glass Cards */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Controls */
+        label { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--text-main); }
+        
+        .input-wrapper { position: relative; width: 100%; }
+        
+        .input-group { 
+            display: flex; 
+            gap: 12px; 
+            background: rgba(255, 255, 255, 0.5); 
+            padding: 6px; 
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+        }
+        .input-group:focus-within {
+            background: white;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+        }
+        input[type="text"]:focus { outline: none; }
+        
+        .btn-history {
+            width: 48px; height: 48px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-sub);
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .btn-history:active { transform: scale(0.95); background: var(--accent-gold-light); color: var(--accent-gold); }
+
+        .suggestions-list {
+            position: absolute;
+            top: 115%; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            z-index: 50;
+            max-height: 250px;
+            overflow-y: auto;
+            display: none;
+            padding: 8px;
+        }
+        .suggestions-list.active { display: block; animation: slideDown 0.2s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .suggestion-item {
+            padding: 12px 16px;
+            font-size: 15px;
+            color: var(--text-main);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex; justify-content: space-between;
+            transition: background 0.2s;
+        }
+        .suggestion-item:hover { background: #f1f5f9; }
+        .suggestion-meta { font-size: 12px; color: var(--text-sub); }
+
+        .btn-group { 
+            display: flex; 
+            gap: 8px; 
+            margin-bottom: 24px; 
+            background: rgba(255,255,255,0.4);
+            padding: 5px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .btn-select {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-select.active {
+            background: white;
+            color: var(--accent-green);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            font-weight: 700;
+        }
+
+        .method-toggle {
+            display: flex;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 6px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        .method-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            color: var(--text-sub);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+        .method-btn.active {
+            background: white;
+            color: var(--accent-green);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            font-weight: 800;
+        }
+
+        .slider-container { margin-bottom: 28px; }
+        .slider-header { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 14px; align-items: center; }
+        .slider-value { font-size: 20px; font-weight: 800; color: var(--accent-green); font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+        
+        input[type=range] {
+            width: 100%;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 28px; width: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--accent-green);
+            margin-top: -12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: grab;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            background-image: linear-gradient(90deg, var(--accent-green), var(--accent-green));
+            background-size: 0% 100%;
+            background-repeat: no-repeat;
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        
+        .stat-box {
+            background: white;
+            padding: 22px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.8);
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+            align-items: flex-start;
+            height: 110px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px -5px rgba(0,0,0,0.03);
+        }
+
+        .stat-icon-bg {
+            position: absolute;
+            bottom: -10px; right: -10px;
+            width: 80px; height: 80px;
+            opacity: 0.15; /* Increased opacity as requested */
+            transform: rotate(-15deg);
+            z-index: 1;
+        }
+        
+        .icon-bean { color: #8d6e63; }
+        .icon-drop { color: #3b82f6; }
+        .icon-dial { color: #64748b; }
+        .icon-grind { color: var(--accent-gold); opacity: 0.2 !important; }
+
+        .stat-label { 
+            font-size: 11px; 
+            color: var(--accent-green); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            font-weight: 800; 
+            z-index: 2;
+        }
+        .stat-val { 
+            font-size: 30px; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            line-height: 1; 
+            z-index: 2;
+            letter-spacing: -1px;
+        }
+        .stat-sub { 
+            font-size: 13px; 
+            color: var(--text-sub); 
+            font-weight: 500; 
+            margin-top: auto; 
+            z-index: 2;
+        }
+        
+        select.recipe-select {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: var(--text-main);
+            border-radius: 18px;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23059669%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px top 50%;
+            background-size: 12px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* Apax Bottles Layout */
+        .apax-container { 
+            display: flex; 
+            justify-content: space-around; 
+            margin-top: 24px;
+            align-items: flex-end; /* Align to bottom so they grow up */
+            height: 120px; /* Fixed height for the area */
+        }
+        
+        .bottle-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .bottle {
+            width: 52px; 
+            /* Height set dynamically */
+            min-height: 40px;
+            border-radius: 24px 24px 8px 8px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 18px; color: white;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.15);
+            transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(255,255,255,0.5);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .b-tonik { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .b-jamm  { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+        .b-lilac { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        
+        .b-label {
+            font-size: 11px; 
+            font-weight: 700; 
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .recipe-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
+        .recipe-title { font-weight: 800; color: var(--text-main); font-size: 17px; }
+        .recipe-meta { font-size: 11px; color: var(--accent-gold); font-weight: 800; background: var(--accent-gold-light); padding: 6px 12px; border-radius: 10px;}
+        .step-list { list-style: none; padding: 0; margin: 0; }
+        .step-item { display: flex; gap: 16px; margin-bottom: 18px; font-size: 15px; line-height: 1.6; color: var(--text-main); align-items: flex-start; }
+        .step-num { 
+            min-width: 28px; height: 28px; 
+            background: var(--accent-green); color: white; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-size: 13px; font-weight: 700; margin-top: 0px; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+        }
+        .step-highlight { color: var(--accent-green); font-weight: 700; }
+        .temp-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            margin-right: 6px;
+        }
+
+        .preset-btns { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+        .preset-btn { 
+            background: rgba(255,255,255,0.6); border: 1px solid #e2e8f0; 
+            color: var(--text-sub); padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 600; 
+            cursor: pointer; transition: all 0.2s;
+        }
+        .preset-btn:hover { background: white; border-color: var(--accent-green); color: var(--accent-green); }
+        
+        .save-btn {
+            width: 100%; padding: 22px;
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            color: white;
+            font-weight: 800; font-size: 16px;
+            border: none; border-radius: 22px;
+            margin-top: 24px; cursor: pointer;
+            box-shadow: 0 10px 30px -5px rgba(217, 119, 6, 0.3);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: all 0.2s;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .save-btn:active { transform: scale(0.97); }
+
+        .history-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            z-index: 100; padding: 24px; overflow-y: auto;
+        }
+        .history-overlay.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .close-btn { background: #f1f5f9; border: none; padding: 10px 20px; border-radius: 14px; font-weight: 700; font-size: 14px; color: var(--text-main); cursor: pointer;}
+
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="ambient-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="ribbon ribbon-1"></div>
+        <div class="ribbon ribbon-2"></div>
+    </div>
+
+    <!-- HISTORY OVERLAY (Full List) -->
+    <div id="historyOverlay" class="history-overlay">
+        <div class="history-header">
+            <h1>Brew Log</h1>
+            <button class="close-btn" onclick="toggleHistory()">Close</button>
+        </div>
+        <div id="historyList"></div>
+    </div>
+
+    <!-- MAIN APP HEADER -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1>Coffee Geek</h1>
+        <div style="font-size: 12px; font-weight: 800; color: #fff; background: var(--accent-green); padding: 6px 14px; border-radius: 20px; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);">V5.4</div>
+    </div>
+
+    <!-- METHOD TOGGLE -->
+    <div class="method-toggle">
+        <button class="method-btn active" id="m-aiden" onclick="setMethod('aiden')">Aiden Machine</button>
+        <button class="method-btn" id="m-pourover" onclick="setMethod('pourover')">Pour Over</button>
+    </div>
+
+    <!-- BEANS SECTION -->
+    <h2>1. The Beans</h2>
+    <div class="card">
+        <!-- Smart Input with History Search -->
+        <div class="input-wrapper">
+            <div class="input-group">
+                <input type="text" id="beanInput" placeholder="Bean Name (e.g. Onyx)" oninput="filterHistory()" autocomplete="off">
+                <button class="btn-history" onclick="toggleHistory()" title="View Brew Log">
+                    <!-- Clock Icon -->
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:24px; height:24px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+            </div>
+            <!-- Auto-Suggestions Dropdown -->
+            <div id="suggestions" class="suggestions-list"></div>
+        </div>
+        
+        <label style="margin-top: 24px;">Roast Level</label>
+        <div class="btn-group">
+            <button class="btn-select active" onclick="setRoast('light')" id="r-light">Light</button>
+            <button class="btn-select" onclick="setRoast('medium')" id="r-medium">Medium</button>
+            <button class="btn-select" onclick="setRoast('dark')" id="r-dark">Dark</button>
+        </div>
+
+        <label>Process</label>
+        <div class="btn-group" style="flex-wrap: wrap;">
+            <button class="btn-select active" onclick="setProcess('washed')" id="p-washed">Washed</button>
+            <button class="btn-select" onclick="setProcess('natural')" id="p-natural">Natural</button>
+            <button class="btn-select" onclick="setProcess('honey')" id="p-honey">Honey</button>
+            <button class="btn-select" onclick="setProcess('fermented')" id="p-fermented">Ferm.</button>
+        </div>
+    </div>
+
+    <!-- PARAMETERS SECTION -->
+    <h2>2. Brew Parameters</h2>
+    <div class="card">
+        
+        <label>Recipe Strategy</label>
+        <select id="recipeStyle" class="recipe-select" onchange="update()">
+            <option value="auto">✨ Smart Match (Recommended)</option>
+            <option value="hoffmann">James Hoffmann (2 Pours)</option>
+            <option value="kasuya">Tetsu Kasuya (4:6)</option>
+            <option value="japan">🇯🇵 Japanese Multi-Pour</option>
+            <option value="lance">Lance Hedrick (Simple)</option>
+        </select>
+
+        <!-- Volume Slider -->
+        <div class="slider-container">
+            <div class="slider-header">
+                <span style="font-weight: 600; color: var(--text-sub);">Water Volume</span>
+                <span class="slider-value"><span id="volDisp">500</span>ml</span>
+            </div>
+            <input type="range" min="200" max="1500" step="25" value="500" id="volRange" oninput="update()">
+            <div class="preset-btns">
+                <button class="preset-btn" onclick="setVol(300)">300ml</button>
+                <button class="preset-btn" onclick="setVol(500)">500ml</button>
+                <button class="preset-btn" onclick="setVol(1000)">1L</button>
+            </div>
+        </div>
+
+        <!-- Ratio Slider -->
+        <div class="slider-container" style="margin-top: 32px;">
+            <div class="slider-header">
+                <span style="font-weight: 600; color: var(--text-sub);">Ratio</span>
+                <span class="slider-value">1:<span id="ratioDisp">16</span></span>
+            </div>
+            <input type="range" min="12" max="20" step="0.5" value="16" id="ratioRange" oninput="update()">
+            <div class="slider-header" style="font-size: 11px; color: #9ca3af; margin-top: 8px;">
+                <span>Strong (1:12)</span>
+                <span>Tea-like (1:20)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTS SECTION -->
+    <h2>3. The Blueprint</h2>
+    <div class="grid">
+        <!-- DOSE (New Bean Icon) -->
+        <div class="stat-box">
+            <svg class="stat-icon-bg icon-bean" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M12,20c-4.4,0-8-3.6-8-8s3.6-8,8-8s8,3.6,8,8
+                S16.4,20,12,20z M11,6c-0.6,0-1,0.4-1,1c0,0.6,0.4,1,1,1c1.7,0,3,1.3,3,3c0,0.6,0.4,1,1,1s1-0.4,1-1C16,8.2,13.8,6,11,6z M12,13
+                c-1.7,0-3-1.3-3-3c0-0.6-0.4-1-1-1s-1,0.4-1,1c0,2.8,2.2,5,5,5c0.6,0,1-0.4,1-1S12.6,13,12,13z"/>
+            </svg>
+            <div class="stat-label">Coffee Dose</div>
+            <div class="stat-val"><span id="doseVal">31.3</span>g</div>
+            <div class="stat-sub">Weigh Beans</div>
+        </div>
+        
+        <!-- WATER (Water Drop Icon) -->
+        <div class="stat-box">
+            <svg class="stat-icon-bg icon-drop" fill="currentColor" viewBox="0 0 24 24"><path d="M12,22c4.97,0,9-4.03,9-9c0-4.97-9-13-9-13S3,8.03,3,13C3,17.97,7.03,22,12,22z" /></svg>
+            <div class="stat-label">Total Water</div>
+            <div class="stat-val"><span id="waterVal">500</span>ml</div>
+            <div class="stat-sub">Target Brew</div>
+        </div>
+        
+        <!-- GRIND ODE (Dial/Knob Icon) -->
+        <div class="stat-box">
+             <svg class="stat-icon-bg icon-dial" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8 S16.41,20,12,20z M12,6c-0.55,0-1,0.45-1,1v5c0,0.55,0.45,1,1,1s1-0.45,1-1V7C13,6.45,12.55,6,12,6z" /></svg>
+            <div class="stat-label">Ode Gen 2</div>
+            <div class="stat-val" id="grindVal">5.0</div>
+            <div class="stat-sub">Setting</div>
+        </div>
+        
+        <!-- GRIND C3S (Hand Grinder Icon) -->
+        <div class="stat-box">
+             <svg class="stat-icon-bg icon-grind" fill="currentColor" viewBox="0 0 24 24"><path d="M19,3h-4V1h-2v2H5v4h2v12c0,1.1,0.9,2,2,2h6c1.1,0,2-0.9,2-2V7h2V3z M15,19H9V7h6V19z M12,8c-0.55,0-1,0.45-1,1s0.45,1,1,1 s1-0.45,1-1S12.55,8,12,8z M19,2v3h2v2h-2v-2h-3v-3h3z" /><rect x="7" y="1" width="4" height="2" transform="translate(10 -5) rotate(45)" /></svg>
+            <div class="stat-label">Timemore C3S</div>
+            <div class="stat-val" id="c3sVal">16</div>
+            <div class="stat-sub">Clicks</div>
+        </div>
+    </div>
+
+    <!-- APAX SECTION -->
+    <div class="card" style="margin-top: 24px;">
+        <div class="slider-header">
+            <span style="font-weight: 800; font-size: 16px;">💧 Apax Water</span>
+            <span id="profile-name" style="font-weight: 700; color: var(--accent-green); font-size: 13px;">Washed Profile</span>
+        </div>
+        <div id="profile-desc" style="font-style: italic; color: var(--text-sub); font-size: 13px; margin-bottom: 12px;">High acidity & clarity</div>
+
+        <div class="apax-container">
+            <div class="bottle-wrapper">
+                <div class="bottle b-tonik" id="b-tonik"><span id="t-drop">18</span></div>
+                <div class="b-label">Tonik</div>
+            </div>
+            <div class="bottle-wrapper">
+                <div class="bottle b-jamm" id="b-jamm"><span id="j-drop">4</span></div>
+                <div class="b-label">Jamm</div>
+            </div>
+            <div class="bottle-wrapper">
+                <div class="bottle b-lilac" id="b-lilac"><span id="l-drop">8</span></div>
+                <div class="b-label">Lilac</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px; font-size: 11px; color: #94a3b8; font-weight: 500;">
+            *Drops calculated for Brew Water (Pre-mix)
+        </div>
+    </div>
+
+    <!-- RECIPE GUIDE -->
+    <h2>4. Brew Guide</h2>
+    <div class="card" id="recipe-card">
+        <!-- Injected via JS -->
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <h2>5. Send to Machine</h2>
+    <div class="card" style="border: 1px solid rgba(5, 150, 105, 0.3);">
+        <label>Fellow Account</label>
+        <div class="input-wrapper" style="margin-bottom: 12px;">
+            <div class="input-group">
+                <input type="text" id="aiden-email" placeholder="Fellow Email Address">
+            </div>
+        </div>
+        <div class="input-wrapper" style="margin-bottom: 20px;">
+            <div class="input-group">
+                <input type="password" id="aiden-pass" placeholder="Fellow Password" style="flex: 1; padding: 12px 16px; background: transparent; border: none; font-weight: 600; width: 100%;">
+            </div>
+        </div>
+
+        <div id="upload-status" style="margin-bottom: 15px; font-size: 13px; font-weight: 600; text-align: center; min-height: 20px;"></div>
+
+        <button onclick="uploadToAiden()" class="save-btn" style="background: linear-gradient(135deg, #0f172a 0%, #334155 100%); margin-top: 0;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:20px; height:20px;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+            </svg>
+            Upload Profile
+        </button>
+    </div>
+<button class="save-btn" onclick="saveRecipe()">
+        Save to Brew Log
+    </button>
+
+    <script>
+        // --- LOGIC ---
+        function updateSliderBg(slider) {
+            const min = slider.min;
+            const max = slider.max;
+            const val = slider.value;
+            slider.style.backgroundSize = (val - min) * 100 / (max - min) + '% 100%';
+        }
+        
+        let currentRoast = 'light';
+        let currentProcess = 'washed';
+        let currentMethod = 'aiden';
+        
+        const PROFILES = {
+            washed:   { t: 9, j: 2, l: 4, name: "Washed", desc: "High Acidity & Clarity" },
+            natural:  { t: 4, j: 10, l: 2, name: "Natural", desc: "Sweetness & Body" },
+            honey:    { t: 4, j: 2, l: 9, name: "Honey", desc: "Floral & Complex" },
+            fermented:{ t: 4, j: 8, l: 4, name: "Ferment", desc: "Tames Funk, Adds Structure" }
+        };
+
+        // --- FUNCTIONS ---
+
+        function setMethod(m) {
+            currentMethod = m;
+            document.getElementById('m-aiden').classList.toggle('active', m === 'aiden');
+            document.getElementById('m-pourover').classList.toggle('active', m === 'pourover');
+            update();
+        }
+
+        function setRoast(r) {
+            currentRoast = r;
+            document.querySelectorAll('#r-light, #r-medium, #r-dark').forEach(b => b.classList.remove('active'));
+            document.getElementById('r-' + r).classList.add('active');
+            update();
+        }
+
+        function setProcess(p) {
+            currentProcess = p;
+            document.querySelectorAll('#p-washed, #p-natural, #p-honey, #p-fermented').forEach(b => b.classList.remove('active'));
+            document.getElementById('p-' + p).classList.add('active');
+            update();
+        }
+
+        function setVol(v) {
+            const slider = document.getElementById('volRange');
+            slider.value = v;
+            updateSliderBg(slider);
+            update();
+        }
+
+        // --- SAVE / LOAD / SEARCH LOGIC ---
+
+        function saveRecipe() {
+            const beanName = document.getElementById('beanInput').value || "Unnamed Brew";
+            const recipe = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                name: beanName,
+                roast: currentRoast,
+                process: currentProcess,
+                method: currentMethod,
+                vol: document.getElementById('volRange').value,
+                ratio: document.getElementById('ratioRange').value,
+                style: document.getElementById('recipeStyle').value
+            };
+
+            const saved = JSON.parse(localStorage.getItem('brewLog') || '[]');
+            saved.unshift(recipe);
+            localStorage.setItem('brewLog', JSON.stringify(saved));
+            
+            const btn = document.querySelector('.save-btn');
+            const originalText = btn.innerText;
+            btn.innerText = "Saved!";
+            btn.style.color = "white";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.color = "white";
+            }, 1500);
+        }
+
+        function toggleHistory() {
+            const overlay = document.getElementById('historyOverlay');
+            overlay.classList.toggle('active');
+            if(overlay.classList.contains('active')) renderHistory();
+        }
+
+        function filterHistory() {
+            const input = document.getElementById('beanInput').value.toLowerCase();
+            const suggestionsBox = document.getElementById('suggestions');
+            
+            if (input.length < 2) {
+                suggestionsBox.classList.remove('active');
+                return;
+            }
+
+            const saved = JSON.parse(localStorage.getItem('brewLog') || '[]');
+            const matches = saved.filter(r => r.name.toLowerCase().includes(input));
+
+            if (matches.length > 0) {
+                suggestionsBox.innerHTML = matches.map(r => `
+                    <div class="suggestion-item" onclick="loadRecipe(${r.id})">
+                        <span style="font-weight:600">${r.name}</span>
+                        <span class="suggestion-meta">${r.method} • ${r.vol}ml</span>
+                    </div>
+                `).join('');
+                suggestionsBox.classList.add('active');
+            } else {
+                suggestionsBox.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrapper = document.querySelector('.input-wrapper');
+            if (!wrapper.contains(event.target)) {
+                document.getElementById('suggestions').classList.remove('active');
+            }
+        });
+
+        function deleteItem(id, event) {
+            event.stopPropagation();
+            let saved = JSON.parse(localStorage.getItem('brewLog') || '[]');
+            saved = saved.filter(r => r.id !== id);
+            localStorage.setItem('brewLog', JSON.stringify(saved));
+            renderHistory();
+        }
+
+        function loadRecipe(id) {
+            const saved = JSON.parse(localStorage.getItem('brewLog') || '[]');
+            const r = saved.find(item => item.id === id);
+            if(r) {
+                document.getElementById('beanInput').value = r.name;
+                setRoast(r.roast);
+                setProcess(r.process);
+                setMethod(r.method);
+                document.getElementById('volRange').value = r.vol;
+                document.getElementById('ratioRange').value = r.ratio;
+                document.getElementById('recipeStyle').value = r.style;
+                updateSliderBg(document.getElementById('volRange'));
+                updateSliderBg(document.getElementById('ratioRange'));
+                update();
+                document.getElementById('historyOverlay').classList.remove('active');
+                document.getElementById('suggestions').classList.remove('active');
+            }
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const saved = JSON.parse(localStorage.getItem('brewLog') || '[]');
+            
+            if(saved.length === 0) {
+                list.innerHTML = "<div style='text-align:center; color:#94a3b8; margin-top:40px;'>No saved brews yet.<br>Start brewing and click Save!</div>";
+                return;
+            }
+
+            list.innerHTML = saved.map(r => `
+                <div class="card" onclick="loadRecipe(${r.id})" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div style="font-weight:800; font-size:16px; color:#1e293b;">${r.name}</div>
+                        <div style="font-size:12px; color:#64748b; margin-top:4px;">
+                            ${r.date} • ${r.method === 'aiden' ? 'Aiden' : 'V60'} • ${r.vol}ml • 1:${r.ratio}
+                        </div>
+                    </div>
+                    <button onclick="deleteItem(${r.id}, event)" style="background:none; border:none; color:#ef4444; font-size:20px; padding:10px;">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        // --- RECIPE GENERATION ---
+        function getRecipe(vol, ratio, dose, roast, process, method, style) {
+            let html = '';
+            const isBatch = vol > 450;
+            const basket = isBatch ? "Flat Bottom Basket" : "Cone Basket";
+            
+            // Default Temps based on Roast (Global logic)
+            let bloomTemp = 99;
+            let brewTemp = 99;
+            
+            if (roast === 'medium') { bloomTemp = 96; brewTemp = 96; }
+            if (roast === 'dark') { bloomTemp = 93; brewTemp = 90; } // Declining for dark
+
+            // Style Overrides for Temp
+            if (style === 'japan') { bloomTemp = 92; brewTemp = 90; }
+            if (style === 'kasuya') { bloomTemp = 93; brewTemp = 93; }
+
+            // --- AIDEN RECIPES ---
+            if (method === 'aiden') {
+                let profileName = "Smart Auto"; // Default
+                let bloomRatio = "1:2";
+                let bloomTime = "30s";
+                let pulseCount = 2;
+                let interval = "20s";
+                let pulsesHtml = "";
+
+                // Logic based on Style
+                if (style === 'auto') {
+                     profileName = isBatch ? "Batch Master" : "Single Serve Perfection";
+                } else if (style === 'hoffmann') {
+                     profileName = "High Extraction";
+                     bloomRatio = "1:2"; bloomTime = "45s"; pulseCount = isBatch ? 4 : 3;
+                } else if (style === 'kasuya') {
+                     profileName = "4:6 Sweet Profile";
+                     bloomRatio = "1:3"; bloomTime = "45s"; pulseCount = 4; interval = "45s";
+                } else if (style === 'japan') {
+                     profileName = "Tokyo Complex";
+                     bloomRatio = "1:3"; bloomTime = "50s"; pulseCount = 3; interval = "30s";
+                } else if (style === 'lance') {
+                     profileName = "Modern Simple";
+                     bloomRatio = "1:3"; bloomTime = "1m"; pulseCount = 1; interval = "0s";
+                }
+
+                // Apply Roast Logic to defaults if Auto
+                if (style === 'auto') {
+                    if (roast === 'light') { pulseCount = isBatch ? 4 : 2; interval = isBatch ? "30s" : "20s"; }
+                    else if (roast === 'dark') { bloomTime = "30s"; pulseCount = isBatch ? 3 : 2; interval = "35s"; }
+                }
+
+                // Build Pulse Steps with Temperatures
+                if (roast === 'dark' || style === 'japan') {
+                    // Declining Temp Logic
+                    let currentTemp = brewTemp;
+                    for(let i=1; i<=pulseCount; i++) {
+                        pulsesHtml += `<div style="margin-top:4px;">• Pulse ${i}: <span class="step-highlight">${currentTemp}°C</span></div>`;
+                        if(currentTemp > 88) currentTemp -= 1; // Drop 1 degree per pulse
+                    }
+                } else {
+                    // Standard Logic
+                    pulsesHtml = `<div><strong>Pulses:</strong> <span class="step-highlight">${pulseCount} Pulses</span> at <span class="step-highlight">${brewTemp}°C</span>.</div>`;
+                }
+
+                // Append Batch/Single for clarity
+                profileName += isBatch ? " (Batch)" : " (Single)";
+
+                html = `
+                    <div class="recipe-header">
+                        <span class="recipe-title">${profileName}</span>
+                        <span class="recipe-meta">${isBatch ? 'Batch' : 'Single'}</span>
+                    </div>
+                    <ul class="step-list">
+                        <li class="step-item"><div class="step-num">1</div><div>Use <strong>${basket}</strong>.</div></li>
+                        <li class="step-item"><div class="step-num">2</div><div><strong>Bloom:</strong> ${bloomRatio} for ${bloomTime} at <span class="step-highlight">${bloomTemp}°C</span>.</div></li>
+                        <li class="step-item"><div class="step-num">3</div><div>${pulsesHtml}</div></li>
+                        <li class="step-item"><div class="step-num">4</div><div><strong>Interval:</strong> <span class="step-highlight">${interval}</span> between pulses.</div></li>
+                    </ul>
+                `;
+            } 
+            
+            // --- POUROVER RECIPES ---
+            else {
+                let title = "The Daily Driver";
+                let meta = "Standard";
+                let steps = [];
+                let kettleTemp = bloomTemp; // Default to bloom temp
+
+                if (style === 'japan') {
+                    title = "Tokyo Multi-Pour"; meta = "Complex";
+                    const bloom = Math.round(dose * 3);
+                    const p2 = Math.round(vol * 0.35);
+                    const p3 = Math.round(vol * 0.6);
+                    const p4 = Math.round(vol * 0.8);
+                    steps = [`Bloom ${bloom}g`, `Pour to ${p2}g (Spiral)`, `Pour to ${p3}g (Spiral)`, `Pour to ${p4}g (Spiral)`, `Pour to ${vol}g (Center)`];
+                } else if (style === 'kasuya') {
+                    title = "The 4:6 Method"; meta = "Sweet";
+                    const p1 = Math.round(vol * 0.16); const p2 = Math.round(vol * 0.4); 
+                    const p3 = Math.round(vol * 0.6); const p4 = Math.round(vol * 0.8);
+                    steps = [`Pour to ${p1}g (45s)`, `Pour to ${p2}g (45s)`, `Pour to ${p3}g (45s)`, `Pour to ${p4}g (45s)`, `Pour to ${vol}g`];
+                } else if (style === 'hoffmann' || (style === 'auto' && roast === 'light')) {
+                    title = "Ultimate V60"; meta = "Hoffmann";
+                    kettleTemp = 100; // Hoffmann likes it hot
+                    const bloomWater = Math.round(dose * 2);
+                    const p1Target = Math.round(vol * 0.6);
+                    steps = [`Bloom ${bloomWater}g (45s)`, `Spiral to ${p1Target}g (1:15)`, `Pour to ${vol}g (1:45)`, `Stir & Swirl`];
+                } else {
+                    title = "Vibrant & Sweet"; meta = "Lance";
+                    const bloomWater = Math.round(dose * 3);
+                    steps = [`Bloom ${bloomWater}g (1 min)`, `Pour remaining to ${vol}g in one steady stream`, `Gentle Swirl`];
+                }
+
+                html = `
+                    <div class="recipe-header">
+                        <span class="recipe-title">${title}</span>
+                        <span class="recipe-meta">${meta}</span>
+                    </div>
+                    <div style="background:#fff7ed; border:1px solid #ffedd5; color:#c2410c; padding:10px; border-radius:12px; font-weight:700; font-size:14px; margin-bottom:15px; display:flex; align-items:center; gap:8px;">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+                        Target Kettle Temp: ${kettleTemp}°C
+                    </div>
+                    <ul class="step-list">
+                        ${steps.map((s, i) => `<li class="step-item"><div class="step-num">${i+1}</div><div>${s}</div></li>`).join('')}
+                    </ul>
+                `;
+            }
+            return html;
+        }
+
+        function update() {
+            const volSlider = document.getElementById('volRange');
+            const ratioSlider = document.getElementById('ratioRange');
+            
+            const vol = parseInt(volSlider.value);
+            let ratio = parseFloat(ratioSlider.value);
+            const style = document.getElementById('recipeStyle').value;
+            
+            updateSliderBg(volSlider);
+            updateSliderBg(ratioSlider);
+            
+            document.getElementById('volDisp').innerText = vol;
+            document.getElementById('waterVal').innerText = vol;
+            document.getElementById('ratioDisp').innerText = ratio;
+
+            const dose = (vol / ratio).toFixed(1);
+            document.getElementById('doseVal').innerText = dose;
+
+            let grind = 5.0;
+            if (vol <= 300) grind -= 0.6; else if (vol > 500 && vol <= 800) grind += 1.0; else if (vol > 800) grind += 2.1;
+            if (currentRoast === 'medium') grind += 0.5; if (currentRoast === 'dark') grind += 1.5;
+            if (currentProcess === 'natural' || currentProcess === 'fermented') grind += 0.4;
+            if (currentMethod === 'pourover') grind -= 0.3; 
+            if (style === 'kasuya') grind += 1.5; if (style === 'japan') grind += 0.5;
+            grind = Math.max(1, Math.min(11, grind));
+            document.getElementById('grindVal').innerText = grind.toFixed(1);
+
+            let clicks = 15; 
+            if (vol > 300 && vol <= 600) clicks += 2; else if (vol > 600) clicks += 4;
+            if (currentRoast === 'medium') clicks += 1; if (currentRoast === 'dark') clicks += 2;
+            if (currentProcess === 'natural' || currentProcess === 'fermented') clicks += 1;
+            if (currentMethod === 'aiden') clicks += 2;
+            if (style === 'kasuya') clicks += 4; if (style === 'japan') clicks += 1;
+            document.getElementById('c3sVal').innerText = Math.round(clicks);
+
+            const profile = PROFILES[currentProcess];
+            const scale = vol / 250; 
+            const t = Math.round(profile.t * scale);
+            const j = Math.round(profile.j * scale);
+            const l = Math.round(profile.l * scale);
+            
+            document.getElementById('t-drop').innerText = t;
+            document.getElementById('j-drop').innerText = j;
+            document.getElementById('l-drop').innerText = l;
+            
+            // Bottle Height Logic (Min 40px, Max 100px roughly)
+            // Base 40px + (drops * 4px) capped at 90px
+            const calcHeight = (drops) => Math.min(90, Math.max(40, 30 + (drops * 4))) + 'px';
+            
+            document.getElementById('b-tonik').style.height = calcHeight(t);
+            document.getElementById('b-jamm').style.height = calcHeight(j);
+            document.getElementById('b-lilac').style.height = calcHeight(l);
+
+            document.getElementById('profile-name').innerText = profile.name;
+            document.getElementById('profile-desc').innerText = profile.desc;
+
+            document.getElementById('recipe-card').innerHTML = getRecipe(vol, ratio, dose, currentRoast, currentProcess, currentMethod, style);
+        }
+
+        // Init
+        updateSliderBg(document.getElementById('volRange'));
+        updateSliderBg(document.getElementById('ratioRange'));
+        update();
+// --- FELLOW AIDEN UPLOAD LOGIC ---
+        async function uploadToAiden() {
+            const statusDiv = document.getElementById('upload-status');
+            const email = document.getElementById('aiden-email').value;
+            const password = document.getElementById('aiden-pass').value;
+            
+            // Basic Validation
+            if (!email || !password) {
+                statusDiv.innerHTML = '<span style="color: #ef4444;">Please enter Email & Password</span>';
+                return;
+            }
+
+            statusDiv.innerHTML = '<span style="color: var(--accent-gold);">Connecting to Fellow Cloud...</span>';
+
+            // Gather current UI data
+            const payload = {
+                email: email,
+                password: password,
+                title: document.getElementById('beanInput').value || "Coffee Geek Brew",
+                total_water: parseInt(document.getElementById('volRange').value),
+                ratio: parseFloat(document.getElementById('ratioRange').value),
+                // We map your variables to what the python script expects
+                roast: currentRoast, 
+                process: currentProcess
+            };
+
+            try {
+                // This calls the Python file in your netlify folder
+                const response = await fetch('/.netlify/functions/generate-link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    statusDiv.innerHTML = `<span style="color: var(--accent-green);">Success! </span> <a href="${data.link}" target="_blank" style="color: var(--text-main); text-decoration: underline;">Click to Open in App</a>`;
+                } else {
+                    statusDiv.innerHTML = `<span style="color: #ef4444;">Error: ${data.error}</span>`;
+                }
+
+            } catch (err) {
+                console.error(err);
+                statusDiv.innerHTML = '<span style="color: #ef4444;">Connection Failed. Are you on Netlify?</span>';
+            }
+        }
+</script>
+</body>
+</html>
